@@ -5,15 +5,16 @@ Checklist tổng quát áp dụng cho mọi stack (Next.js/React/Vue + React Nat
 ---
 
 ## 1. Consent Gate & Audit Trail (`Luật BVDLCN 91/2025/QH15`)
-- [ ] **Chặn đăng nhập khi chưa đồng ý điều khoản**: Mọi luồng tạo tài khoản hoặc đăng nhập lần đầu (Email/Pass, OTP, Google/GitHub/Apple OAuth, One-Tap) đều yêu cầu xác nhận rõ ràng Terms & Privacy (không tick sẵn `checked = true` cho các mục tùy chọn).
+- [ ] **Chặn đăng nhập khi chưa đồng ý điều khoản**: Mọi luồng tạo tài khoản hoặc đăng nhập lần đầu (Email/Pass, OTP, Google/GitHub/Apple OAuth, **kể cả Google One-Tap / Quick-Login Prompt tự động**) đều yêu cầu xác nhận rõ ràng Terms & Privacy trước khi khởi tạo prompt/gửi token; không tick sẵn `checked = true` cho các mục tùy chọn.
 - [ ] **Tách biệt consent bắt buộc và tùy chọn**: `TermsOfService` + `PrivacyPolicy` tách khỏi `Marketing`, `OptionalAnalytics`, `CookieOptional`, `AiTraining`.
-- [ ] **Bảng lịch sử đồng ý append-only**: Lưu tối thiểu `UserId`, `ConsentType`, `PolicyVersion`, `ConsentStatus` (`Accepted`/`Withdrawn`), `AcceptedAt`, `WithdrawnAt`, `ConsentSource`.
+- [ ] **Kiểm chứng nối thông FE ↔ BE (`End-to-End Wiring`)**: Không để endpoint Consent tồn tại "chết" ở Backend; xác minh Frontend thực sự gọi API ghi nhận (`POST /api/consents` sau login/OAuth callback) và có trang Cài đặt (`/settings`) cho user xem lịch sử + rút lại đồng ý tùy chọn.
+- [ ] **Bảng lịch sử đồng ý append-only**: Lưu tối thiểu `UserId`, `ConsentType`, `PolicyVersion`, `ConsentStatus` (`Accepted`/`Withdrawn`), `AcceptedAt`, `WithdrawnAt`, `ConsentSource`, kèm validate độ dài/enum ở BE.
 - [ ] **API tự phục vụ**: Người dùng đăng nhập xem được lịch sử đồng ý (`GET /api/consents/me`) và rút lại các đồng ý tùy chọn (`POST /api/consents/{id}/withdraw`) với kiểm tra sở hữu chống IDOR.
 
 ## 2. Account Deletion & Mobile Store Compliance
 - [ ] **Có giao diện & API xóa tài khoản rõ ràng** trong cài đặt hồ sơ (không ép gửi email thủ công nếu hệ thống vận hành tự động).
 - [ ] **Tuân thủ App Store & Google Play (nếu có Mobile App)**: Hỗ trợ xóa tài khoản trực tiếp **trong ứng dụng** (Apple 5.1.1(v)) VÀ có trang web công khai cho phép yêu cầu xóa / đọc chính sách xóa (Google Play Data Safety).
-- [ ] **Cơ chế hẹn xóa & hủy (nếu dùng grace period)**: Nếu đặt lịch xóa (ví dụ `DeletionScheduledAt = now + 30 days`), khi user đăng nhập lại trong thời gian chờ phải hủy lịch xóa tự động.
+- [ ] **Cơ chế hẹn xóa & hủy đồng bộ mọi luồng Login**: Nếu đặt lịch xóa (ví dụ `DeletionScheduledAt = now + 30 days`), phải kiểm tra **toàn bộ** handler đăng nhập (Password Login, Email OTP, Google OAuth/One-Tap, GitHub/Apple OAuth) đều tự động reset `DeletionScheduledAt = null` khi user đăng nhập lại.
 - [ ] **Cleanup Job chạy trong Transaction**: Dọn sạch hoặc ẩn danh hóa dữ liệu cá nhân, xử lý đúng khóa ngoại (FK), xóa tệp media trên Object Storage (S3/R2).
 - [ ] **Bảo toàn dữ liệu luật định**: Hóa đơn tài chính/giao dịch thanh toán hoặc log đồng ý bắt buộc được tách/ẩn danh hợp lý theo luật kế toán/thuế/an ninh mạng.
 
