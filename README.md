@@ -1,5 +1,7 @@
 # legal-vn (Vietnam Software Legal & Policy Compliance Skill)
 
+[![Featured on Chợ Dev](https://chodev.pro/api/badges/legal-vn-agent-skill?theme=dark)](https://chodev.pro/p/legal-vn-agent-skill?utm_source=chodev_badge&utm_medium=website)
+
 > Skill chuẩn hóa quy trình rà soát pháp lý, kiểm tra tuân thủ kỹ thuật và soạn thảo bộ chính sách cho **mọi phần mềm, web app, SaaS, mobile app, sàn thương mại điện tử, nền tảng AI và cộng đồng số tại Việt Nam**.
 
 Dựa trên kinh nghiệm thực chiến kiểm toán tuân thủ pháp luật Việt Nam trên codebase thật, bộ skill này giúp AI Coding Agent:
